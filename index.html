@@ -77,6 +77,27 @@
 <article class="card"><span class="duration">SESSION 02 · ۳ ساعت</span><h3>DeFi و اقتصاد پروتکل</h3><p>DEX، AMM، نقدینگی، اسلیپیج، Impermanent Loss، وام‌دهی، وثیقه، لیکوییدیشن، Fees و Revenue.</p><p><strong>خروجی:</strong> مقایسه دو پروتکل با شاخص‌های روشن.</p></article>
 <article class="card"><span class="duration">OPTIONAL LAB · ۲ ساعت</span><h3>داده و هوشمندی بازار</h3><p>Glassnode، DeFiLlama، Dune، CoinGlass و TradingView؛ از تعریف متریک تا بررسی فرضیه.</p><p><strong>خروجی:</strong> یک یادداشت کوتاه با منبع، فرضیه و محدودیت داده.</p></article>
 </div></div></section>
+<section class="section alt" id="adaptive-plan"><div class="wrap">
+  <div class="section-head"><div><div class="section-kicker">05 / ADAPTIVE PLAN</div><h2>برنامه را متناسب با زمانت بچین</h2></div><p>همه بخش‌ها اجباری نیستند. هسته را انتخاب کن، زمان هفتگی را وارد کن و نسخه قابل اجرا بگیر؛ بدون ثبت‌نام یا ارسال داده.</p></div>
+  <div class="lab-grid">
+    <div class="lab">
+      <h3>انتخاب محتوای دوره</h3>
+      <div class="fit-list">
+        <label><input class="crypto-module" type="checkbox" value="2.5" data-title="مبانی بلاکچین" checked>مبانی بلاکچین و خواندن تراکنش <b>۲٫۵ ساعت</b></label>
+        <label><input class="crypto-module" type="checkbox" value="3" data-title="DeFi و اقتصاد پروتکل" checked>DeFi و اقتصاد پروتکل <b>۳ ساعت</b></label>
+        <label><input class="crypto-module" type="checkbox" value="2" data-title="داده آن‌چین">داده و هوشمندی آن‌چین <b>۲ ساعت</b></label>
+      </div>
+      <div class="range-row"><label for="crypto-hours">زمان آزاد در هفته</label><strong id="crypto-hours-label">۲ ساعت</strong><input id="crypto-hours" type="range" min="1" max="8" step="1" value="2"></div>
+      <div class="range-row"><label for="crypto-practice">سهم تمرین عملی</label><strong id="crypto-practice-label">۶۰٪</strong><input id="crypto-practice" type="range" min="40" max="80" step="5" value="60"></div>
+    </div>
+    <div class="lab">
+      <h3>خروجی برنامه شخصی</h3>
+      <div class="output" id="crypto-plan-result" aria-live="polite"></div>
+      <p class="warn">این دوره آموزشی است، نه توصیه سرمایه‌گذاری. تمرین‌ها با داده عمومی و کیف پول آزمایشی/بدون اتصال کیف پول انجام می‌شوند. هیچ خریدوفروشی بخشی از برنامه نیست.</p>
+    </div>
+  </div>
+</div></section>
+
 <section class="section"><div class="wrap">
 <div class="section-head"><div><div class="section-kicker">05 / TOOLBOX</div><h2>جعبه‌ابزار تحلیل</h2></div><p>ابزارها جای هم را نمی‌گیرند. سطح دسترسی رایگان، API و سهمیه‌ها ممکن است تغییر کنند؛ پیش از کارگاه دوباره بررسی شوند.</p></div>
 <div class="links">
@@ -155,6 +176,31 @@
     document.getElementById('metric-title').textContent=m[0];
     document.getElementById('metric-copy').textContent=m[1];
   }));
+
+  const cryptoModules=Array.from(document.querySelectorAll('.crypto-module'));
+  const cryptoHours=document.getElementById('crypto-hours');
+  const cryptoPractice=document.getElementById('crypto-practice');
+  const cryptoPlan=document.getElementById('crypto-plan-result');
+  function updateCryptoPlan(){
+    const selected=cryptoModules.filter(x=>x.checked);
+    const total=selected.reduce((sum,x)=>sum+Number(x.value),0);
+    const weekly=Number(cryptoHours.value);
+    const practice=Number(cryptoPractice.value);
+    const weeks=total?Math.ceil(total/weekly):0;
+    const concept=total*(1-practice/100)*0.5;
+    const hands=total*practice/100;
+    const review=total*(1-practice/100)*0.5;
+    document.getElementById('crypto-hours-label').textContent=weekly.toLocaleString('fa-IR')+' ساعت';
+    document.getElementById('crypto-practice-label').textContent=practice.toLocaleString('fa-IR')+'٪';
+    if(!total){cryptoPlan.textContent='حداقل یک بخش را انتخاب کن تا برنامه ساخته شود.';return;}
+    const names=selected.map(x=>x.dataset.title).join('، ');
+    cryptoPlan.innerHTML='<strong>بخش‌های انتخابی:</strong> '+names+'<br><strong>زمان کل:</strong> '+total.toLocaleString('fa-IR')+' ساعت<br><strong>مدت:</strong> حدود '+weeks.toLocaleString('fa-IR')+' هفته با '+weekly.toLocaleString('fa-IR')+' ساعت در هفته<br><strong>مفهوم و مطالعه:</strong> '+concept.toFixed(1).toLocaleString('fa-IR')+' ساعت<br><strong>تمرین:</strong> '+hands.toFixed(1).toLocaleString('fa-IR')+' ساعت<br><strong>تحلیل و جمع‌بندی:</strong> '+review.toFixed(1).toLocaleString('fa-IR')+' ساعت<br><span class="muted">هر هفته را به بلوک‌های کوچک تقسیم کن؛ اگر زمان واقعی بیشتر شد، دوره را فشرده نکن و مدت را افزایش بده.</span>';
+  }
+  [...cryptoModules,cryptoHours,cryptoPractice].forEach(x=>x.addEventListener('change',updateCryptoPlan));
+  cryptoHours.addEventListener('input',updateCryptoPlan);
+  cryptoPractice.addEventListener('input',updateCryptoPlan);
+  updateCryptoPlan();
+
 })();
 </script>
 </body>
