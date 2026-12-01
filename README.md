@@ -18,6 +18,7 @@ Workflow در `.github/workflows/pages.yml` قرار دارد. فایل سایت
 - محاسبه‌گر Impermanent Loss
 - راهنمای شاخص‌های TVL، Fees، Revenue، Exchange Flows، Open Interest، MVRV و SOPR
 - مسیر آموزشی و جعبه‌ابزار منابع
+- برنامه‌ریز محلی برای انتخاب بخش‌های دوره، زمان هفتگی و سهم تمرین؛ بدون ذخیره یا ارسال پاسخ‌ها
 
 ## اجرای محلی
 
